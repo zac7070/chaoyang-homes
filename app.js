@@ -36,6 +36,34 @@ async function copy(text,msg='已复制'){
  try{await navigator.clipboard.writeText(text);say(msg)}
  catch{modal('复制内容',`<textarea id="clipboard" aria-label="选择复制" readonly>${E(text)}</textarea>`);$('#clipboard').select()}
 }
+let shareState
+function shareDialog(){
+ const url=viewLink()
+ const title=selected?selected.place.name+' · '+price(selected.rent)+' 元/月':onlyFav||shared?'一起看看这 '+filtered.length+' 组房源':'朝阳两居整租 · '+filtered.length+' 组'
+ const caption=selected?'扫码查看这组房源与路线':onlyFav||shared?'只分享所选房源，不会同步其他收藏':'扫码在手机上查看当前筛选结果'
+ shareState={url,title:'近居 · '+title}
+ modal('分享'+(selected?'房源':onlyFav||shared?'选中的房源':'找房地图'),`<section class="sharing">
+ <h3>${E(title)}</h3>
+ <div id="qrarea" aria-label="手机扫码打开" role="img"><span>生成二维码…</span></div>
+ <p>${caption}</p><input type="text" aria-label="分享网址" id="shared-url" readonly value="${E(url)}">
+ <div class="share-buttons">${navigator.share?$click('native-share',I('share',17)+'系统分享','soft'):''}${$click('share-confirm',I('copy',17)+'复制链接','primary')}</div></section>`)
+ const holder=$('#qrarea')
+ $('#shared-url').onclick=e=>e.target.select()
+ import('./assets/qr/qrcode.js').then(({default:qrcode})=>{
+   if(!holder.isConnected)return
+   const qr=qrcode(0,'M')
+   qr.addData(url)
+   qr.make()
+   const n=qr.getModuleCount(),size=n+8
+   let d=''
+   for(let row=0;row<n;row++)for(let col=0;col<n;col++){
+     if(qr.isDark(row,col))d+='M'+(col+4)+' '+(row+4)+'h1v1h-1z'
+   }
+   holder.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" width="${size*12}" height="${size*12}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${d}" fill="#113930"/></svg>`
+ }).catch(()=>{holder.hidden=true;const note=$('.sharing p');if(note)note.textContent='请复制下方网址分享'})
+}
+
+
 function safeView(r){return locate(r,filters)||locate(r,wide)}
 function applyData(data,isLocal){
  db=validate(data);sourceLocal=isLocal;all=prepare(db)
@@ -500,13 +528,12 @@ async function command(b){
    closePop()
    if(sourceLocal){modal('本机数据不会公开','<p>本地预览的房源只在你的浏览器里。需要传递数据时可以导出 JSON，或由维护者更新网站。</p>'+$click('data','管理数据','primary'));return}
    if(onlyFav&&!selected&&!filtered.length){say('暂无收藏可分享');return}
-   const url=viewLink()
-   if(onlyFav&&!selected){
-     modal('分享已选房源',`<p>链接包含当前可见的 ${filtered.length} 组收藏编号。对方看不到你的其他收藏。</p>${$click('share-confirm','复制分享链接','primary')}`);return
-   }
-   return copy(url,selected?'已复制房源链接':'已复制当前条件的链接')
+   return shareDialog()
  }
- case 'share-confirm':dlg.close();return copy(viewLink(),'已复制分享链接')
+ case 'share-confirm':dlg.close();return copy(shareState.url,'已复制分享链接')
+ case 'native-share':
+   try{await navigator.share(shareState);dlg.close()}catch(e){if(e.name!=='AbortError'){$('#shared-url').select()}}
+   return
  case 'message':return copy(`您好，看到${selected.place.name}的两居整租信息，每月${selected.rent}元。请问房子还在吗？我们一家人想长租，能发下楼号、两间卧室和厨卫的连续视频吗？想确认一下楼层、电梯、最早入住日期，以及签一年含中介费和服务费的全部费用，谢谢！`,'已复制询房话术')
  case 'copy-title':return copy(selected.sources[+index].title,'标题已复制')
  case 'data':return dataPanel()

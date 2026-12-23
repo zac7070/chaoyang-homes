@@ -170,7 +170,7 @@ a:hover{color:var(--jade)}
 .dblock p,.modalbody p{font-size:.96rem;line-height:1.74;color:#425650;margin-top:10px;overflow-wrap:anywhere}
 .dblock .fine,.fine,.modalbody .fine,.modalbody p.hint{font-size:.85rem;color:var(--mut);line-height:1.68;margin-top:11px}
 .dblock .soft{margin-top:15px}
-.journey{display:flex;text-align:left;padding:11px 9px;margin:1px -8px;width:calc(100% + 16px);gap:12px;border-radius:12px}
+.journey{display:flex;text-align:left;padding:11px 7px;margin:1px 0;width:100%;gap:12px;border-radius:12px}
 .journey:hover,.journey.chosen{background:#f1f8f5}
 .journey.chosen{box-shadow:inset 0 0 0 1px var(--line)}
 .journey .round{display:flex;align-items:center;justify-content:center;flex:none;width:37px;height:37px;border-radius:12px}
@@ -468,3 +468,17 @@ td .money{font-size:1.1rem}
  .mapping:not(.focused){--basebar:calc(56px + env(safe-area-inset-bottom))}
  .mapping:not(.focused) #mapfoot{padding-top:8px}
 }
+/* Keep the favorite control inside its row at narrow widths. */
+.row-end{margin-right:-7px;flex-wrap:wrap}
+.row-end .save{margin-right:0}
+
+.sharing{text-align:center}
+.sharing h3{font-size:1.07rem;margin:1px 0 16px;overflow-wrap:anywhere}
+#qrarea{width:min(225px,61vw);aspect-ratio:1;display:grid;place-items:center;margin:auto;border-radius:15px;border:1px solid var(--stroke);background:#fff;color:var(--mut);overflow:hidden;box-shadow:0 4px 18px #29403809}
+#qrarea svg{width:100%;height:100%;display:block}
+.sharing p{font-size:.895rem;margin:14px 0 16px;color:var(--mut)}
+#shared-url{box-sizing:border-box;border:1px solid #d9e3df;display:block;border-radius:10px;width:100%;text-overflow:ellipsis;color:#52635f;background:#f7faf8;font-size:.91rem;padding:10px 12px}
+.share-buttons{display:flex;gap:10px;margin-top:13px;justify-content:center}
+.share-buttons button{flex:1;min-height:44px;white-space:nowrap}
+@media(max-width:360px){.share-buttons button{padding:8px}}
+@media(max-height:650px){#qrarea{width:163px}}

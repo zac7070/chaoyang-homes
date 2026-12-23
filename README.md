@@ -66,3 +66,8 @@ node update.mjs merge /path/to/changes.json
 node update.mjs merge /path/to/changes.json --write
 node update.mjs replace /path/to/homes.json --write
 ```
+
+
+## 分享
+
+点击「分享」可在本机生成指向当前页面的二维码，或复制筛选条件、单条房源与路线的链接。收藏夹里可主动选用「分享」发送当前筛选范围内的收藏。二维码由随站点提供的 [qrcode-generator 2.0.4](https://github.com/kazuhikoarase/qrcode-generator) 生成，[MIT 许可](assets/qr/LICENSE.txt)。本站不向第三方传送分享链接来生成二维码。
