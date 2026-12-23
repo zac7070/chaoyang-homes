@@ -1514,6 +1514,20 @@
           "date": "2026-12-22",
           "xhs": "6b2a47e6000000000c00cd01"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u613-a2c2c763ef.webp",
+          "xhs": "6b2a47e6000000000c00cd01"
+        },
+        {
+          "src": "assets/rooms/u613-8d37964d2e.webp",
+          "xhs": "6b2a47e6000000000c00cd01"
+        },
+        {
+          "src": "assets/rooms/u613-329165707c.webp",
+          "xhs": "6b2a47e6000000000c00cd01"
+        }
       ]
     },
     {
@@ -1533,6 +1547,24 @@
           "site": "小红书",
           "title": "业主直租-呼家楼",
           "date": "2026-12-18",
+          "xhs": "6b25190c000000000a03cabb"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u654-1463deabda.webp",
+          "xhs": "6b25190c000000000a03cabb"
+        },
+        {
+          "src": "assets/rooms/u654-272919dfb5.webp",
+          "xhs": "6b25190c000000000a03cabb"
+        },
+        {
+          "src": "assets/rooms/u654-ff7707e73f.webp",
+          "xhs": "6b25190c000000000a03cabb"
+        },
+        {
+          "src": "assets/rooms/u654-cb02cb7a4c.webp",
           "xhs": "6b25190c000000000a03cabb"
         }
       ]
@@ -1573,6 +1605,12 @@
           "date": "2026-12-08",
           "xhs": "6b181e02000000001203d7e2"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u649-7ba66b7bd4.webp",
+          "xhs": "6b2b2c9c000000000f02be47"
+        }
       ]
     },
     {
@@ -1600,6 +1638,17 @@
           "title": "呼家楼租房｜向军北里南向两居 💫",
           "date": "2026-12-10",
           "xhs": "6b1a2c71000000000f02b39b"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u905-79438c1e86.webp",
+          "xhs": "6b1a2c71000000000f02b39b"
+        },
+        {
+          "src": "assets/rooms/u905-f9bf8acfe0.webp",
+          "xhs": "6b1d053f000000002801150d",
+          "cover": true
         }
       ]
     },
@@ -1663,6 +1712,13 @@
           "date": "2026-12-03",
           "xhs": "6b1133c9000000000401f039"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u534-7bb11e1947.webp",
+          "xhs": "6b168edc000000001b029854",
+          "cover": true
+        }
       ]
     },
     {
@@ -1682,6 +1738,13 @@
           "title": "三源里南小街 两居5.5k 带客厅亮马桥三元桥",
           "date": "2026-12-12",
           "xhs": "6b1d2abc0000000006024628"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u517-f0db0778f0.webp",
+          "xhs": "6b1d2abc0000000006024628",
+          "cover": true
         }
       ]
     },
@@ -1709,6 +1772,13 @@
           "date": "2026-12-03",
           "xhs": "6b113390000000000e00335a"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u20-4de526c779.webp",
+          "xhs": "6b1fb7f5000000000e000a78",
+          "cover": true
+        }
       ]
     },
     {
@@ -1727,6 +1797,12 @@
           "site": "小红书",
           "title": "团结湖租房｜呼家楼 向军北里南北两居 💫",
           "date": "2026-12-10",
+          "xhs": "6b1a2b5b00000000040180b5"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u907-36fa086ba7.webp",
           "xhs": "6b1a2b5b00000000040180b5"
         }
       ]
@@ -1777,6 +1853,12 @@
           "date": "2026-12-19",
           "xhs": "6b2615dd000000000e003a39"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u657-c838279a8b.webp",
+          "xhs": "6b2615dd000000000e003a39"
+        }
       ]
     },
     {
@@ -1816,6 +1898,12 @@
           "date": "2026-12-06",
           "xhs": "6b156340000000000f02b696"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1156-750db9e2ce.webp",
+          "xhs": "6b156340000000000f02b696"
+        }
       ]
     },
     {
@@ -1842,6 +1930,13 @@
           "title": "6k ➕在三源里租63㎡两居，下楼就是日料街",
           "date": "2026-12-21",
           "xhs": "6b28e429000000000e001e57"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u111-9d4ccecb78.webp",
+          "xhs": "6b28e429000000000e001e57",
+          "cover": true
         }
       ]
     },
@@ -1891,6 +1986,13 @@
           "date": "2026-12-02",
           "xhs": "6b0fdc91000000002c01c72a"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u400-9fcc5ad766.webp",
+          "xhs": "6b0fe3e10000000030000920",
+          "cover": true
+        }
       ]
     },
     {
@@ -1908,6 +2010,12 @@
           "site": "小红书",
           "title": "团结湖租房 房东直租 相寓",
           "date": "2026-12-21",
+          "xhs": "6b28bc50000000001203d3be"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u620-a69264e327.webp",
           "xhs": "6b28bc50000000001203d3be"
         }
       ]
@@ -1948,6 +2056,13 @@
           "title": "三里屯🔥三元桥｜两居室，5k 住的太舒服",
           "date": "2026-12-20",
           "xhs": "6b27b9a0000000000f02a199"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u274-064295d701.webp",
+          "xhs": "6b27b9a0000000000f02a199",
+          "cover": true
         }
       ]
     },
@@ -2012,6 +2127,12 @@
           "date": "2026-12-20",
           "xhs": "6b279b6a000000000f029f18"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1075-ec9b2ea2a4.webp",
+          "xhs": "6b279b6a000000000f029f18"
+        }
       ]
     },
     {
@@ -2030,6 +2151,12 @@
           "site": "小红书",
           "title": "团结湖北二条二居室出租，5200元",
           "date": "2026-12-10",
+          "xhs": "6b1aa95b000000000b03a38a"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u983-f688706237.webp",
           "xhs": "6b1aa95b000000000b03a38a"
         }
       ]
@@ -2054,6 +2181,12 @@
           "date": "2026-12-20",
           "xhs": "6b27bffa0000000028013134"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1085-55baed28c0.webp",
+          "xhs": "6b27bffa0000000028013134"
+        }
       ]
     },
     {
@@ -2073,6 +2206,13 @@
           "title": "团结湖地铁 两居6000",
           "date": "2026-12-12",
           "xhs": "6b1ce7f6000000000f029fab"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u921-6c4f854871.webp",
+          "xhs": "6b1ce7f6000000000f029fab",
+          "cover": true
         }
       ]
     },
@@ -2096,6 +2236,12 @@
           "date": "2026-12-04",
           "xhs": "6b128e9c0000000028011ba2"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u925-f63cb515a2.webp",
+          "xhs": "6b128e9c0000000028011ba2"
+        }
       ]
     },
     {
@@ -2114,6 +2260,13 @@
           "title": "呼家楼有房出租",
           "date": "2026-12-19",
           "xhs": "6b268ee00000000013006f41"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u667-179cf78153.webp",
+          "xhs": "6b268ee00000000013006f41",
+          "cover": true
         }
       ]
     },
@@ -2135,6 +2288,12 @@
           "date": "2026-12-04",
           "xhs": "6b12c75b000000002a0060b0"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1021-cfbc006083.webp",
+          "xhs": "6b12c75b000000002a0060b0"
+        }
       ]
     },
     {
@@ -2154,6 +2313,13 @@
           "title": "亮马河｜高性价比｜两居室",
           "date": "2026-12-11",
           "xhs": "6b1bc059000000000d03b9e0"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u13-57057c24fe.webp",
+          "xhs": "6b1bc059000000000d03b9e0",
+          "cover": true
         }
       ]
     },
@@ -2283,6 +2449,18 @@
           "date": "2026-12-04",
           "xhs": "6b126286000000000a03c9e4"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u406-e9b8ee6035.webp",
+          "xhs": "6b27b4110000000004019263",
+          "cover": true
+        },
+        {
+          "src": "assets/rooms/u406-d6f4ad7b2d.webp",
+          "xhs": "6b126286000000000a03c9e4",
+          "cover": true
+        }
       ]
     },
     {
@@ -2325,6 +2503,12 @@
           "date": "2026-11-27",
           "xhs": "6b094a04000000001f01481e"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u192-5e29da07cf.webp",
+          "xhs": "6b094a04000000001f01481e"
+        }
       ]
     },
     {
@@ -2352,6 +2536,12 @@
           "date": "2026-12-02",
           "xhs": "6b1029c70000000009020f58"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1218-b6c4bc012b.webp",
+          "xhs": "6b1029c70000000009020f58"
+        }
       ]
     },
     {
@@ -2371,6 +2561,13 @@
           "title": "5.8k霞光里30号院 两居 亮马桥 三元桥月付",
           "date": "2026-12-21",
           "xhs": "6b28ef740000000015026b7f"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1146-4133e91088.webp",
+          "xhs": "6b28ef740000000015026b7f",
+          "cover": true
         }
       ]
     },
@@ -2404,6 +2601,12 @@
           "date": "2026-12-14",
           "xhs": "6b1f55f3000000001300559f"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1224-4ebe5129c2.webp",
+          "xhs": "6b2321c4000000000e0020ad"
+        }
       ]
     },
     {
@@ -2421,6 +2624,12 @@
           "site": "小红书",
           "title": "出租 麦子店街 两室一厅",
           "date": "2026-12-22",
+          "xhs": "6b29d2420000000004025bf9"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b29d2425bf9-a7a6daa346.webp",
           "xhs": "6b29d2420000000004025bf9"
         }
       ]
@@ -2463,6 +2672,12 @@
           "date": "2026-12-23",
           "xhs": "6b2b25ff000000002a0074c9"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b25ff74c9-31d2e362db.webp",
+          "xhs": "6b2b25ff000000002a0074c9"
+        }
       ]
     },
     {
@@ -2490,6 +2705,24 @@
           "date": "2026-12-03",
           "xhs": "6b10c9be000000000f02bf82"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b79ddd7fc-f956c72659.webp",
+          "xhs": "6b2b79dd000000000a03d7fc"
+        },
+        {
+          "src": "assets/rooms/x6b2b79ddd7fc-5c7681364b.webp",
+          "xhs": "6b2b79dd000000000a03d7fc"
+        },
+        {
+          "src": "assets/rooms/x6b2b79ddd7fc-b0b3898aad.webp",
+          "xhs": "6b2b79dd000000000a03d7fc"
+        },
+        {
+          "src": "assets/rooms/x6b2b79ddd7fc-2a45899789.webp",
+          "xhs": "6b2b79dd000000000a03d7fc"
+        }
       ]
     },
     {
@@ -2509,6 +2742,12 @@
           "site": "小红书",
           "title": "左家庄东里租房｜精装两居，电梯八层6500",
           "date": "2026-12-22",
+          "xhs": "6b2a5bc50000000013005a9f"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2a5bc55a9f-006f05ad62.webp",
           "xhs": "6b2a5bc50000000013005a9f"
         }
       ]
@@ -2578,6 +2817,13 @@
           "date": "2026-12-23",
           "xhs": "6b2b72f40000000004027d3f"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b72f47d3f-afa25c4f59.webp",
+          "xhs": "6b2b72f40000000004027d3f",
+          "cover": true
+        }
       ]
     },
     {
@@ -2597,6 +2843,24 @@
           "site": "小红书",
           "title": "团结湖新上两居 4800元/🈷️",
           "date": "2026-12-21",
+          "xhs": "6b289e4a000000002903da55"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b289e4ada55-7c920e007b.webp",
+          "xhs": "6b289e4a000000002903da55"
+        },
+        {
+          "src": "assets/rooms/x6b289e4ada55-d12268498e.webp",
+          "xhs": "6b289e4a000000002903da55"
+        },
+        {
+          "src": "assets/rooms/x6b289e4ada55-8efc7897f7.webp",
+          "xhs": "6b289e4a000000002903da55"
+        },
+        {
+          "src": "assets/rooms/x6b289e4ada55-03b21bc12a.webp",
           "xhs": "6b289e4a000000002903da55"
         }
       ]

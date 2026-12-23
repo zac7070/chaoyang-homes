@@ -76,6 +76,15 @@ export function validate(data){
     for(const f of ['note','tag'])if(v[f]!=null) assert(str(v[f],720),k+' 的 '+f+' 格式错误')
     assert(Array.isArray(v.sources)&&v.sources.length>0&&v.sources.length<=30,k+' 请至少填写一个来源')
     v.sources.forEach(s=>checkSource(s,k))
+    if(v.photos!=null){
+      assert(Array.isArray(v.photos)&&v.photos.length<=18,k+' 图片需为数组，最多 18 张')
+      for(const photo of v.photos){
+        assert(obj(photo)&&str(photo.src,150)&&/^assets\/rooms\/[\w-]+\.(webp|jpg|jpeg|avif|png)$/i.test(photo.src),k+' 图片路径无效，请放入 assets/rooms')
+        assert(photo.xhs==null||v.sources.some(s=>s.xhs===photo.xhs),k+' 图片来源和房源不符')
+        assert(photo.cover==null||typeof photo.cover==='boolean',k+' 视频封面属性无效')
+      }
+      assert(new Set(v.photos.map(p=>p.src)).size===v.photos.length,k+' 图片重复')
+    }
   }
   return data
 }
@@ -98,7 +107,7 @@ export function merge(base,payload,replace=false){
   out.homes=[...by.values()]
   return validate(out)
 }
-export const defaults=Object.freeze({q:'',min:0,max:7000,stop:'',walk:15,ride:20,kid:15,via:0,lift:false,owner:false,low:false,size:0,source:'',school:'',age:0,scope:'normal',sort:'rank'})
+export const defaults=Object.freeze({q:'',min:0,max:7000,stop:'',walk:15,ride:20,kid:15,via:0,lift:false,owner:false,low:false,pics:false,size:0,source:'',school:'',age:0,scope:'normal',sort:'rank'})
 export const wide=Object.freeze({...defaults,max:0,walk:0,ride:0,kid:0,scope:'all'})
 export function prepare(data){
   const join=(items,table)=>items.map(e=>({...table[e.id],...e})).sort((a,b)=>a.min-b.min)
@@ -127,6 +136,7 @@ export function query(all,f,asOf,saved,onlySaved=false){
     if(f.scope==='normal'&&h.check||f.scope==='check'&&!h.check)continue
     if(f.min&&h.rent<f.min||f.max&&h.rent>f.max||f.size&&!(h.size>=f.size))continue
     if(f.low&&!(h.floor&&h.floor<=3)||f.lift&&!h.elevator||f.owner&&!h.owner)continue
+    if(f.pics&&!h.photos?.length)continue
     if(f.source&&!h.sources.some(s=>s.site===f.source))continue
     if(f.age&&Date.parse(asOf)-Date.parse(h.latest)>=f.age*86400000)continue
     if(!terms.every(x=>h.keywords.includes(x)))continue

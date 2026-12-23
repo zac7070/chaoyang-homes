@@ -1,6 +1,7 @@
-import {I} from './icons.js'
-import {defaults,wide,parsePayload,validate,merge,prepare,locate,query} from './model.js'
-import {direction,locations,mapTabs,mapColor,groupPins,drawFrame,retryMap} from './maps.js'
+import {photo,zoom,shift} from './photos.js?v=2'
+import {I} from './icons.js?v=2'
+import {defaults,wide,parsePayload,validate,merge,prepare,locate,query} from './model.js?v=2'
+import {direction,locations,mapTabs,mapColor,groupPins,drawFrame,retryMap} from './maps.js?v=2'
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s))
 const E=s=>String(s??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]))
 const price=n=>Number(n).toLocaleString('zh-CN')
@@ -14,8 +15,8 @@ const perPage=10
 const order={rank:'推荐排序',rent:'月租从低到高',latest:'最新发布',walk:'到地铁最快',ride:'骑行最快',kid:'到园最快',via:'送园到站最快',size:'面积从大到小'}
 const dlg=$('#dialog'),pop=$('#pop'),results=$('#results'),main=$('#main')
 const fav=new Set([storage.read('favs',[])].flat().filter(x=>typeof x==='string'))
-let db,all=[],filtered=[],slice=[],pins=[],selected,sourceLocal=false,onlyFav=false,filters={...defaults},page=0,layer='home',trip='around',mobileMap=false,focused=false,opened='',draft,backY=0,toastTimeout,dialogTrigger,searchTimeout
-let shared=null,staged
+let db,all=[],filtered=[],slice=[],pins=[],selected,sourceLocal=false,onlyFav=false,filters={...defaults},page=0,layer='home',trip='around',mode='map',focused=false,opened='',draft,backY=0,toastTimeout,dialogTrigger,searchTimeout
+let shared=null,staged,railX=0,lastHome='',listY=0
 const $click=(name,text,cls='',extra='')=>`<button data-do="${name}" class="${cls}" ${extra}>${text}</button>`
 const ctl=(act,icon,title,extra='')=>$click(act,I(icon,19),'iconbtn',`title="${E(title)}" aria-label="${E(title)}" ${extra}`)
 const ext=(url,l,cls='')=>`<a href="${E(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${l}</a>`
@@ -79,6 +80,7 @@ async function remote(refresh=false){
 function viewLink(){
  const a=new URLSearchParams()
  if(!sourceLocal)for(const k in defaults)if(filters[k]!==defaults[k])a.set(k,typeof filters[k]==='boolean'?Number(filters[k]):filters[k])
+ if(mode==='list')a.set('view','list')
  if(page)a.set('p',page+1)
  if(layer!=='home')a.set('layer',layer)
  if(onlyFav&&!selected)a.set('ids',filtered.map(h=>h.id).join(','))
@@ -88,7 +90,7 @@ function viewLink(){
 }
 function readURL(){
  const a=new URLSearchParams(location.hash.slice(1))
- filters={...defaults};onlyFav=false;shared=null;trip='around';selected=null;mobileMap=focused=false
+ filters={...defaults};onlyFav=false;shared=null;trip='around';selected=null;mode=a.get('view')==='list'?'list':'map';focused=false
  for(const k in filters){
    const s=a.get(k)
    if(s==null)continue
@@ -125,11 +127,8 @@ function header(){
  $('#favnum').textContent=n;$('#favnum').hidden=!n
  $('#favorites').setAttribute('aria-pressed',String(onlyFav))
  $('#list-title').textContent=onlyFav?'我的收藏':shared?'分享的房源':'朝阳两居整租'
- $('#asof').textContent=(sourceLocal?'本地预览 · ':'')+db.updated.replaceAll('-','.')+' 更新'
  $('[data-do=clear-query]').hidden=!$('#query').value
- const btn=$('#mobileview')
- btn.hidden=!!selected||!compact.matches
- btn.innerHTML=mobileMap?I('list',18)+'查看列表':I('map',18)+'地图找房'
+ $$('#views button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===mode)))
  $('#query').placeholder=compact.matches?'搜小区、地铁站、公办园':'搜索小区、地铁站或公办园'
 }
 function rental(f){return f.min&&f.max?f.min+'–'+f.max:f.min?f.min+' 元以上':f.max?f.max+' 元内':'月租'}
@@ -138,15 +137,16 @@ function controls(){
  const more=[f.lift,f.owner,f.low,f.size,f.age,f.school,f.source,f.scope==='check'].filter(Boolean).length
  const num=[f.walk,f.ride,f.kid,f.via].filter(Boolean).length
  const filterButton=(key,name,on,n=0)=>$click('filter',(key==='more'?I('filter',16):'')+E(name)+(n?`<b>${n}</b>`:'')+(key==='more'?'':I('down',14)),'filter-btn'+(on?' on':''),`data-type="${key}" aria-haspopup="dialog" aria-expanded="false"`)
- $('#filters').innerHTML=filterButton('price',rental(f),f.max||f.min)+filterButton('station',f.stop||'地铁站',f.stop)+filterButton('trip','通勤',num)+filterButton('more','更多',more,more)
- const quick=[['owner','房东自述直租'],['lift','有电梯'],['low','3 层及以下'],['size',f.size+'㎡ 以上'],['age','近 '+f.age+' 天'],['source',f.source],['school',db.schools[f.school]?.name]].filter(([k])=>f[k])
+ $('#filters').innerHTML=filterButton('price',rental(f),f.max||f.min)+filterButton('station',f.stop||'地铁站',f.stop)+filterButton('trip','通勤',num)+filterButton('more','更多',more,more)+
+   $click('pics',I('image',16)+'只看有图','filter-btn img-filter'+(f.pics?' on':''),'aria-pressed="'+!!f.pics+'"')
+ const quick=[['pics','只看有图'],['owner','房东自述直租'],['lift','有电梯'],['low','3 层及以下'],['size',f.size+'㎡ 以上'],['age','近 '+f.age+' 天'],['source',f.source],['school',db.schools[f.school]?.name]].filter(([k])=>f[k])
  if(f.scope==='check')quick.push(['scope','待核实'])
  if(onlyFav||shared)quick.unshift(['favorites',onlyFav?'我的收藏':'分享的房源'])
  for(const [k,t] of [['walk','地铁'],['ride','电动车'],['kid','到园'],['via','送园到站']])if(f[k]&&f[k]!==defaults[k])quick.push([k,t+' ≤ '+f[k]+' 分'])
  $('#selected').innerHTML=quick.map(([k,label])=>$click('remove',E(label)+I('x',13),'smalltag',`data-key="${k}"`)).join('')
  $('#selected').hidden=!quick.length
  const changed=Object.keys(defaults).some(k=>!['sort','q'].includes(k)&&f[k]!==defaults[k])
- $('#sortline').innerHTML=`<div class="result-count"><strong>${filtered.length}</strong> 组房源${$click(changed?'reset':'wide',changed?'恢复默认':'查看全部','inline-link')}</div>
+ $('#sortline').innerHTML=`<div class="result-count"><strong>${filtered.length}</strong> 组<span class="count-unit">房源</span>${$click(changed?'reset':'wide',changed?'恢复默认':'查看全部','inline-link')}</div><span class="asof" title="数据核对时间">${sourceLocal?'本机预览':date(db.updated)+' 更新'}</span>
  <label class="sort">${I('sort',17)}<span>${order[f.sort]}</span>${I('down',14)}
  <select aria-label="房源排序" id="sort">${Object.entries(order).map(([v,label])=>`<option value="${v}" ${v===filters.sort?'selected':''}>${label}</option>`).join('')}</select></label>`
 }
@@ -157,20 +157,31 @@ function fmtSpec(r){
 }
 function pinFor(r){return pins.find(p=>p.items.includes(r))}
 function card(r){
- const pin=pinFor(r)
- const top=r.id===slice[0].id
  const additional=r.check?r.tag||'待核实':r.tag
- return `<article class="row ${top?'first':''}" data-id="${r.id}">
+ return `<article class="row ${r.id===lastHome?'recent':''}" data-id="${r.id}">
   <button class="row-active" data-do="show" data-id="${r.id}" aria-label="查看${E(r.place.name)}，月租${r.rent}元"></button>
-  <div class="line1"><h2 title="${E(r.place.name)}"><span class="pinno ${layer}">${pin.number}</span>${E(r.place.name)}</h2>${money(r)}</div>
-  <div class="spec">${fmtSpec(r)}</div>
-  <div class="metrics">
+  <div class="cover">${photo(r,'card')}${favoriteButton(r)}</div>
+  <div class="card-copy">
+   <div class="line1"><h2 title="${E(r.place.name)}">${E(r.place.name)}</h2>${money(r)}</div>
+   <div class="spec" title="${E(r.spec)}">${fmtSpec(r)}</div>
+   <div class="metrics">
     <span class="rail" title="步行到${E(r.stop.name+r.stop.exit)}">${I('subway',16)}${E(r.stop.name)} <b>${r.stop.min}</b>分</span>
     <span class="bike" title="电动车到${E(db.destination.name)}">${I('ride',18)}骑行 <b>${r.place.ride.min}</b>分</span>
-    <span class="kg" title="${E(r.g.name)}">${I('school',17)}公办园 <b>${r.g.min}</b>分</span>
+    <span class="kg" title="步行至${E(r.g.name)}">${I('school',16)}公办园 <b>${r.g.min}</b>分</span>
+   </div>
+   <div class="row-end">${badge(r)}${additional?`<span class="tag ${r.check?'caution':''}">${E(additional)}</span>`:''}
+    <span class="issued">${E(r.sources[0].site)}${r.sources.length>1?' · '+r.sources.length+'篇':''} · ${date(r.latest)}</span></div>
   </div>
-  <div class="row-end">${badge(r)}${additional?`<span class="tag ${r.check?'caution':''}">${E(additional)}</span>`:''}
-   <span class="issued">${E(r.sources[0].site)}${r.sources.length>1?' · '+r.sources.length+'篇':''} · ${date(r.latest)}</span>${favoriteButton(r)}</div>
+ </article>`
+}
+function smallCard(r){
+ return `<article class="shortcut ${r.id===lastHome?'recent':''}" data-id="${r.id}">
+   <button class="row-active" data-do="show" data-id="${r.id}" aria-label="查看${E(r.place.name)}，月租${r.rent}元"></button>
+   <div class="mini-image">${photo(r,'small')}</div>
+   <div class="mini-copy"><b><span class="pinno ${layer}">${pinFor(r).number}</span>${E(r.place.name)}</b>
+    <div>${money(r)}${r.check?'<small>待核实</small>':''}</div>
+    <p>${E(r.stop.name)} ${r.stop.min}分 · 骑行${r.place.ride.min}分 · 到园${r.g.min}分</p>
+   </div>${favoriteButton(r)}
  </article>`
 }
 function pager(){
@@ -185,9 +196,9 @@ function list(keep=false){
  pins=groupPins(slice,layer)
  controls()
  let empty=onlyFav&&!savedRows().length?'还没有收藏房源':shared&&!shared.size?'分享的房源已下架':'没有符合条件的房源'
- results.innerHTML=slice.length?slice.map(card).join('')+`<div class="listend">${pager()}<p>仅整理公开招租线索，价格与在租状态待确认</p></div>`:
+ results.innerHTML=slice.length?'<div class="cards">'+slice.map(card).join('')+'</div>'+`<div class="listend">${pager()}<p>仅整理公开招租线索，价格与在租状态待确认</p></div>`:
   `<div class="nothing">${I(onlyFav?'heart':'search',32)}<h3>${empty}</h3><p>${onlyFav&&!savedRows().length?'点房源上的爱心即可保存在本设备。':'试着放宽租金或步行时间。'}</p>${$click(onlyFav||shared?'exit-set':'wide','查看全部房源','primary')}</div>`
- results.scrollTop=y
+ results.scrollTop=keep?y:listY
  $('#bulk').hidden=!(onlyFav||shared)||filtered.length<2
  $('#bulk').innerHTML=$click('compare',I('compare',18)+'对比这 '+filtered.length+' 组','primary')
  $('#announce').textContent='当前显示 '+filtered.length+' 组房源'
@@ -201,11 +212,12 @@ function tripDefs(r){
 }
 function drawMap(){
  const r=selected
+ if(!r&&mode==='list')return
  let link,label
  if(r){
   const legs=tripDefs(r),l=legs.find(q=>q[0]===trip)||legs[0]
   trip=l[0]
-  link=trip==='around'?locations([{...r.place,label:r.place.name+' · ¥'+r.rent},{...r.stop,label:r.stop.name+'站 '+r.stop.exit},{...r.g,label:r.g.name}]):direction(l[3],l[4],['ride','onward'].includes(trip))
+  link=trip==='around'?locations([{...r.place,label:(compact.matches?'¥'+r.rent+' · '+r.place.name:r.place.name+' · ¥'+r.rent)},{...r.stop,label:r.stop.name+'站 '+r.stop.exit},{...r.g,label:r.g.name}]):direction(l[3],l[4],['ride','onward'].includes(trip))
   label=r.place.name+' · '+l[2]
   $('#mapbar').innerHTML=`<div class="maptabs route-tabs">${legs.map(([k,i,t])=>$click('leg',E(t),trip===k?'current':'',`data-key="${k}" aria-pressed="${trip===k}"`)).join('')}</div>`
  }else{
@@ -215,11 +227,29 @@ function drawMap(){
  }
  $('#mapbar').innerHTML+=ctl('focus',focused?'shrink':'square',focused?'退出大图':'放大地图')
  $('#mapfoot').innerHTML=r?`<div class="routelegend">${trip==='around'?['房源',r.stop.name+'站',r.g.name].map((l,i)=>`<div><span class="pinno home">${i+1}</span>${E(l)}</div>`).join(''):`<b>${E(label)}</b>`}</div>`:
-   !pins.length?'':`<div class="mapstatus"><span>本页 <b>${pins.length}</b> 个${layer==='metro'?'出入口':layer==='kindergarten'?'园所':'地点'}</span>${pager()}</div>
-  <div class="mapshortcuts">${slice.map(r=>$click('show',`<span class="pinno ${layer}">${pinFor(r).number}</span><div><b>${E(r.place.name)}</b><small>${money(r)} · ${E(r.role)}</small></div>`,'shortcut',`data-id="${r.id}"`)).join('')}</div>`
+   !pins.length?'':`<div class="rail-actions">${ctl('rail-left','prev','向左浏览房源')}</div>
+   <div class="mapshortcuts" role="region" aria-label="地图编号对应的房源">${slice.map(smallCard).join('')}</div>
+   <div class="rail-actions">${ctl('rail-right','next','向右浏览房源')}</div>`
+ if(!r&&pins.length){
+  const status=document.createElement('div')
+  status.className='mapstatus'
+  status.innerHTML=`<span>本页 <b>${pins.length}</b> 个${layer==='metro'?'出入口':layer==='kindergarten'?'园所':'地点'}</span>${pager()}`
+  $('#mapbar').insertBefore(status,$('#mapbar').lastElementChild)
+  const track=$('.mapshortcuts')
+  const sync=()=>{
+   if(!track.isConnected||!track.clientWidth)return
+   railX=track.scrollLeft
+   $('[data-do=rail-left]').disabled=railX<2
+   $('[data-do=rail-right]').disabled=railX+track.clientWidth>=track.scrollWidth-2
+  }
+  track.scrollLeft=railX
+  track.onscroll=sync
+  sync()
+ }
  $('#mapbar').hidden=!r&&!pins.length
  if(r){const active=$('.route-tabs .current');if(active)active.parentElement.scrollLeft=Math.max(0,active.offsetLeft-active.parentElement.clientWidth/2+active.offsetWidth/2)}
- drawFrame(link,'高德地图 · '+label)
+ drawFrame(link,label)
+ if(!link)$('#maphint').innerHTML=$('#results .nothing').innerHTML
 }
 function travel(id,icon,title,t,label){
  return $click('leg',`<span class="round ${icon}">${I(icon,19)}</span><span class="journeyname"><b>${E(title)}</b><small>${E(label)} · ${dist(t.m)}</small></span><strong>${t.min}<small> 分钟</small></strong>${I('next',16)}`,'journey '+(trip===id?'chosen':''),`data-key="${id}" aria-pressed="${trip===id}"`)
@@ -240,12 +270,13 @@ function details(keep=false){
  const scroll=keep?el.querySelector('.detailbody')?.scrollTop||0:0
  const g=r.g,st=r.stop
  const switcher=(name,items,id)=>items.length<2?'':`<div class="alternatives">${items.map(t=>$click(name,E(t.name+(t.exit?' '+t.exit:''))+' · '+t.min+'分',id===t.id?'active':'',`data-id="${t.id}" aria-pressed="${id===t.id}"`)).join('')}</div>`
- el.innerHTML=`<div class="detailnav">${$click('back',I('prev',16)+'房源列表','back')}${ctl('share','share','分享房源')}${favoriteButton(r)}</div>
+ el.innerHTML=`<div class="detailnav">${$click('back',I('prev',16)+(mode==='map'?'返回地图':'返回列表'),'back')}${ctl('share','share','分享房源')}${favoriteButton(r)}</div>
   <div class="detailbody" tabindex="-1">
    <div class="dheadline"><div class="titleprice"><h1>${E(r.place.name)}</h1>${money(r)}</div>
      <div class="spec">${fmtSpec(r)}</div>
      <div class="dif">${badge(r)}${r.tag?`<span class="tag">${E(r.tag)}</span>`:''}${r.check?'<span class="tag caution">待核实</span>':''}<span class="date">${date(r.latest)} 发布</span></div>
    </div>
+   ${photo(r,'detail')}
    <div class="dblock"><div class="dtop"><h3>通勤与接送</h3>${$click('leg',I('map',16)+'周边地图','textact','data-key="around"')}</div>
     ${travel('stop','subway',st.name+'站 '+st.exit,st,'步行至 10 号线')}
     ${switcher('stop-select',r.stops,st.id)}
@@ -273,7 +304,10 @@ function details(keep=false){
 }
 function shell(){
  main.classList.toggle('detailing',!!selected)
- main.classList.toggle('mapping',!selected&&mobileMap)
+ main.classList.toggle('mapping',!selected&&mode==='map')
+ main.classList.toggle('listing',!selected&&mode==='list')
+ $('#geo').hidden=!selected&&mode==='list'
+ results.hidden=mode==='map'
  main.classList.toggle('focused',focused)
  $('#detail').hidden=!selected
  $('#browse').hidden=!!selected
@@ -287,17 +321,18 @@ function render(keep=false){
 }
 function resetView(allData=false){
  closePop()
- selected=null;shared=null;focused=false;onlyFav=false;mobileMap=false
+ selected=null;shared=null;focused=false;onlyFav=false;railX=listY=0;lastHome=''
  filters={...(allData?wide:defaults)};layer='home';page=0
  $('#query').value=''
- history.replaceState({},'',location.pathname)
+ history.replaceState({},'',sourceLocal?location.pathname:viewLink())
  render()
 }
 function show(id){
  const r=filtered.find(r=>r.id===id)||all.find(r=>r.id===id)
  if(!r)return
  if(dlg.open)dlg.close()
- backY=results.scrollTop
+ backY=results.scrollTop;lastHome=id
+ if(mode==='list')listY=backY
  history.replaceState({list:true},'',sourceLocal||onlyFav?location.pathname:viewLink())
  selected=r.stop?r:safeView(r)
  if(!selected.after&&selected.g.after.length){
@@ -310,8 +345,8 @@ function show(id){
 }
 function back(){
  if(history.state?.detail){history.back();return}
- selected=null;focused=false;trip='around';mobileMap=false
- history.replaceState({},'',location.pathname);render();results.scrollTop=backY
+ selected=null;focused=false;trip='around'
+ history.replaceState({},'',sourceLocal||onlyFav?location.pathname:viewLink());render();results.scrollTop=backY
 }
 window.addEventListener('popstate',e=>{
  if(!db)return
@@ -320,7 +355,7 @@ window.addEventListener('popstate',e=>{
  else{readURL();render()}
 })
 
-const groups={price:['min','max'],station:['stop'],trip:['walk','ride','kid','via'],more:['owner','lift','size','low','age','scope','source','school']}
+const groups={price:['min','max'],station:['stop'],trip:['walk','ride','kid','via'],more:['owner','lift','size','low','age','scope','source','school','pics']}
 const titles={price:'每月租金',station:'10 号线地铁站',trip:'通勤与接送',more:'更多条件',menu:'数据与说明'}
 function pick(key,choices){
  return `<div class="choices">${choices.map(([v,n])=>$click('pick',E(n),v===draft[key]?'selected':'',`data-key="${key}" data-value="${E(v)}" aria-pressed="${v===draft[key]}"`)).join('')}</div>`
@@ -343,7 +378,7 @@ function options(type){
   return `<p class="hint">选择后按对应站口计算步行时间。</p>${pick('stop',[['','全部站点'],...stops.map(s=>[s,s])])}`
  }
  if(type==='trip')return choices('步行到 10 号线','walk',times(5,10,15,20))+choices('电动车到'+db.destination.name,'ride',times(10,15,20,25))+choices('步行到公办幼儿园','kid',times(5,10,15,20))+choices('步行送园再到地铁','via',times(10,15,20,25))+`<p class="hint">步行按成人速度，送园不含交接。骑行按高德电动车路线，不含接送和停车。</p>`
- if(type==='more')return `<div class="checks">${[['owner','只看自述房东直租'],['lift','明确有电梯'],['low','1–3 层']].map(([k,n])=>`<label><input type="checkbox" data-field="${k}" ${f[k]?'checked':''}>${n}</label>`).join('')}</div>`+
+ if(type==='more')return `<div class="checks">${[['owner','只看自述房东直租'],['lift','明确有电梯'],['low','1–3 层'],['pics','只看有图']].map(([k,n])=>`<label><input type="checkbox" data-field="${k}" ${f[k]?'checked':''}>${n}</label>`).join('')}</div>`+
   choices('建筑面积','size',[[0,'不限'],[50,'≥ 50㎡'],[55,'≥ 55㎡'],[60,'≥ 60㎡']])+
   choices('发布距更新日','age',[[0,'不限'],[3,'3 天内'],[7,'7 天内'],[15,'15 天内']])+
   choices('信息完整度','scope',[['normal','常规房源'],['check','待核实'],['all','全部']])+
@@ -438,7 +473,7 @@ function about(){
   <h3>筛选初始条件</h3><p>月租不超过 7,000 元，步行到 10 号线、到公办园各不超过 15 分钟，电动车到${E(db.destination.name)}不超过 20 分钟。起初收起需重点核实的线索。「查看全部」可放开限制。</p>
   <h3>地图和路程</h3><p>高德地图按楼栋、小区或街道参考点规划路线。每页最多 10 组房源，同一地点合并标号。切换地图图层时，序号随地点更新。地图时间会变，列表为采集时的参考值。</p><p>步行使用成人速度，不含候车和换乘。电动车不含停车、接送和上楼时间。接送按家到园、园到地铁两段步行相加。</p>
   <h3>园所与招生</h3><p>根据${ext('https://yery.bjchyedu.cn/','朝阳区入园平台')}的“办园性质”筛选公办园，排除民办普惠园。招生条件、接收范围、名额均需另行确认。</p>
-  <h3>房源与隐私</h3><p>房东身份、费用和在租状态未独立核实。月租不含未披露的服务费。外部原帖平台可能要求登录。本页免登录，收藏和导入数据仅在当前浏览器。分享时只生成线上筛选链接或所选房源编号。</p>`)
+  <h3>房源与隐私</h3><p>图片取自招租原帖，视频仅展示封面，实际房况以现场为准。房东身份、费用和在租状态未独立核实。月租不含未披露的服务费。外部原帖平台可能要求登录。本页免登录，收藏和导入数据仅在当前浏览器。分享时只生成线上筛选链接或所选房源编号。</p>`)
 }
 function compare(){
  const group=filtered
@@ -447,15 +482,16 @@ function compare(){
  <tbody>${lines.map(([name,fn])=>`<tr><th>${name}</th>${group.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">步行与骑行时间均为高德参考值。点小区名查看详情。</p>`,true)
 }
 
-function controlsChanged(preserveMap=false){
- selected=null;page=0;focused=false;if(!preserveMap)mobileMap=false
- history.replaceState({},'',location.pathname);render()
+function controlsChanged(){
+ selected=null;page=0;focused=false;railX=listY=0;lastHome=''
+ history.replaceState({},'',sourceLocal||onlyFav?location.pathname:viewLink());render()
 }
 function closeSet(){onlyFav=false;shared=null;filters={...wide};$('#query').value='';controlsChanged()}
 function changePage(n){
  const last=Math.ceil(filtered.length/perPage)-1
  if(n<0||n>last)return
- page=n;render()
+ page=n;railX=listY=0;lastHome='';render()
+ if(!sourceLocal&&!onlyFav)history.replaceState({},'',viewLink())
 }
 function chooseTrip(key){
  if(!selected)return
@@ -471,7 +507,7 @@ async function command(b){
  case 'cancel':return closePop()
  case 'pick':draft[key]=typeof defaults[key]==='number'?Number(b.dataset.value):b.dataset.value;fillPop();return
  case 'reset-filter':groups[opened].forEach(k=>draft[k]=wide[k]);fillPop();return
- case 'apply':filters={...draft};closePop();controlsChanged(true);return
+ case 'apply':filters={...draft};closePop();controlsChanged();return
  case 'reset':resetView();return
  case 'wide':{
    const active=onlyFav||shared
@@ -494,7 +530,7 @@ async function command(b){
     else{
      header()
      const next=all.find(r=>r.id===id)
-     b.outerHTML=favoriteButton(next)
+     $$('[data-do=save][data-id="'+id+'"]').forEach(el=>el.outerHTML=favoriteButton(next))
     }
     say(!persisted?'浏览器未允许保存，仅本次有效':prev?'已取消收藏':'已收藏 · 保存在本设备')
     return
@@ -507,10 +543,30 @@ async function command(b){
    return
  case 'exit-set':closeSet();return
  case 'back':back();return
- case 'view':mobileMap=!mobileMap;focused=false;shell();return
+ case 'view':{
+    if(mode===key||selected)return
+    if(mode==='list')listY=results.scrollTop
+    mode=key;focused=false;shell()
+    if(mode==='map')drawMap()
+    else results.scrollTop=listY
+    if(!sourceLocal&&!onlyFav)history.replaceState(history.state,'',viewLink())
+    return
+ }
+ case 'pics':filters.pics=!filters.pics;controlsChanged();return
+ case 'photos':return zoom(selected?.id===id?selected:filtered.find(h=>h.id===id),Number(index),b)
+ case 'close-photos':return $('#lightbox').close()
+ case 'photo-shift':return shift(b,Number(key),all)
+ case 'rail-left':case 'rail-right':{
+   const rail=$('.mapshortcuts')
+   const dx=rail.children[1]?.offsetLeft-rail.children[0].offsetLeft||rail.clientWidth
+   rail.scrollBy({left:(action==='rail-left'?-1:1)*dx*Math.max(1,Math.floor(rail.clientWidth/dx)),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+   return
+ }
  case 'focus':focused=!focused;shell();return
  case 'reload-map':retryMap();return
- case 'layer':layer=key;render(true);return
+ case 'layer':layer=key;render(true)
+    if(!sourceLocal&&!onlyFav)history.replaceState({},'',viewLink())
+    return
  case 'leg':chooseTrip(key);return
  case 'stop-select':case 'garden-select':{
    const stopChange=action==='stop-select'
@@ -542,7 +598,7 @@ async function command(b){
  case 'sample':{
    const h=db.homes[0]
    if(!h)return
-   $('#payload').value=JSON.stringify({version:1,homes:[{id:h.id,area:h.area,rent:h.rent,spec:h.spec,role:h.role,owner:!!h.owner,note:h.note,sources:h.sources,...(h.size?{size:h.size}:{}),...(h.floor?{floor:h.floor}:{}),...(h.elevator!=null?{elevator:h.elevator}:{}),check:!!h.check,...(h.tag?{tag:h.tag}:{})}]},null,2)
+   $('#payload').value=JSON.stringify({version:1,homes:[{id:h.id,area:h.area,rent:h.rent,spec:h.spec,role:h.role,owner:!!h.owner,note:h.note,sources:h.sources,...(h.size?{size:h.size}:{}),...(h.floor?{floor:h.floor}:{}),...(h.elevator!=null?{elevator:h.elevator}:{}),check:!!h.check,...(h.tag?{tag:h.tag}:{}),...(h.photos?.length?{photos:h.photos}:{})}]},null,2)
    $('#err').textContent='';$('#filename').textContent='当前首条房源示例';return
  }
  case 'review':review();return
@@ -575,12 +631,12 @@ document.addEventListener('click',e=>{
  command(b).catch(err=>{console.warn(err.message);say('操作未完成，请重试')})
 })
 document.addEventListener('keydown',e=>{
- if(dlg.open)return
+ if(dlg.open||$('#lightbox').open)return
  if(e.key==='Escape'){
   if(opened)closePop()
   else if(focused){focused=false;shell()}
   else if(selected)back()
-  else if(mobileMap){mobileMap=false;shell()}
+
  }
  if(e.key==='Tab'&&opened){
    const items=pop.querySelectorAll('button:not(:disabled),input,select')
@@ -600,7 +656,7 @@ $('[data-do=clear-query]').addEventListener('click',()=>{
  filters.q='';$('#query').value='';controlsChanged();$('#query').focus()
 })
 $('#query').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)e.target.blur()})
-$('#sortline').addEventListener('change',e=>{filters.sort=e.target.value;controlsChanged(true)})
+$('#sortline').addEventListener('change',e=>{filters.sort=e.target.value;controlsChanged()})
 window.addEventListener('resize',position)
 compact.addEventListener('change',()=>{if(db){focused=false;shell()}})
 window.addEventListener('storage',e=>{if(e.key==='jj-v1-favs'&&db){fav.clear();for(const k of storage.read('favs',[]))fav.add(k);render(true)}})
@@ -614,6 +670,7 @@ async function boot(){
    readURL();render()
    if(sourceLocal)say('正在浏览本机预览数据')
  }catch(e){
+   main.classList.remove('mapping');main.classList.add('listing');$('#geo').hidden=true;results.hidden=false
    results.innerHTML=`<div class="nothing"><h3>暂时无法加载数据</h3><p>${E(e.message)}</p>${$click('retry','重试','primary')}</div>`
    console.warn(e.message)
  }

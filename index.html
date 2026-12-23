@@ -10,14 +10,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self';style-src 'self';script-src 'self';connect-src 'self';frame-src https://www.amap.com https://amap.com https://maps.amap.com;img-src 'self' data:;base-uri 'none';object-src 'none';form-action 'none'">
 <title>近居 · 北京朝阳两居租房地图</title>
 <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./style.css">
-<script type="module" src="./app.js"></script>
+<link rel="stylesheet" href="./style.css?v=2">
+<script type="module" src="./app.js?v=2"></script>
 </head>
 <body>
 <div id="app">
 <header class="mast">
   <a href="./" class="brand" aria-label="近居首页"><img width="40" height="40" alt="" src="./assets/mark.svg"><b>近居</b></a>
-  <span class="city">北京<span> · </span>朝阳</span>
+  <span class="city">北京<span> · </span>朝阳两居</span>
   <div class="search"><span data-symbol="search"></span><input id="query" type="search" maxlength="56" inputmode="search" autocomplete="off" placeholder="搜索小区、地铁站或公办园" aria-label="搜索小区、地铁站或公办园"><button type="button" class="iconbtn" hidden data-do="clear-query" aria-label="清空搜索"><span data-symbol="x"></span></button></div>
   <nav aria-label="我的找房工具">
     <button data-do="favorites" id="favorites" aria-label="我的收藏" aria-pressed="false"><span data-symbol="heart"></span><span class="long">我的收藏</span><span id="favnum" hidden></span></button>
@@ -25,16 +25,19 @@
     <button class="iconbtn" data-do="menu" id="menu" aria-label="数据与说明" title="数据与说明" aria-haspopup="dialog"><span data-symbol="menu"></span></button>
   </nav>
 </header>
-<main id="main" class="layout">
+<main id="main" class="layout mapping">
   <section class="side" aria-label="筛选与房源列表">
     <div id="browse">
-      <div class="intro">
-        <div><h1 id="list-title">朝阳两居整租</h1><p><span class="m10">10</span><span>号线沿线</span><span class="divider"></span><span id="asof">读取房源中…</span></p></div>
-        <img src="./assets/chaoyang.svg" width="236" height="90" alt="">
+      <div class="browsebar">
+        <h1 id="list-title" class="sr">朝阳两居整租</h1>
+        <div id="filters" aria-label="筛选房源"></div>
+        <div id="sortline"></div>
+        <div id="views" role="group" aria-label="浏览模式">
+          <button data-do="view" data-key="map" aria-pressed="true"><span data-symbol="map"></span>地图</button>
+          <button data-do="view" data-key="list" aria-pressed="false"><span data-symbol="list"></span>列表</button>
+        </div>
       </div>
-      <div id="filters" aria-label="筛选房源"></div>
-      <div id="selected"></div>
-      <div id="sortline"></div>
+      <div id="selected" hidden></div>
       <div id="results" tabindex="-1">
         <noscript>请启用 JavaScript 查看筛选结果和高德地图。</noscript>
         <div class="loading" aria-label="房源加载中"><i></i><i></i><i></i></div>
@@ -48,12 +51,16 @@
     <div id="canvas">
       <div id="maphint" role="status" hidden></div>
       <div id="frames"></div>
-      <div id="mapfoot"></div>
     </div>
+    <div id="mapfoot"></div>
   </section>
 </main>
-<button id="mobileview" type="button" data-do="view" hidden></button>
+
 </div>
+<dialog id="lightbox" aria-labelledby="photo-title">
+  <div class="viewerhead"><span id="photo-title"></span><button data-do="close-photos" aria-label="关闭照片" class="iconbtn"><span data-symbol="x"></span></button></div>
+  <div class="stage"></div><div id="photobar"></div>
+</dialog>
 <div id="pop" hidden></div>
 <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
 <div id="toast" role="status"></div>

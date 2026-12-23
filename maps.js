@@ -1,5 +1,5 @@
 // AMap's official key-free iframe. Only coordinates and short public labels enter its URL.
-import {I} from './icons.js'
+import {I} from './icons.js?v=2'
 const root='https://www.amap.com/ssr/embed/'
 const place=(p,label=p.name)=>[...p.pos,label.replace(/[|,]/g,' ')].join(',')
 function page(path,params){
@@ -28,13 +28,15 @@ export function groupPins(rows,mode){
    const n=p.items.length
    const low=Math.min(...p.items.map(x=>x.rent))
    const approx=p.items.find(x=>x.rent===low)?.estimate?'约':''
-   p.label=mode==='home'?p.name+' · '+approx+'¥'+low+(n>1?'起 · '+n+'组':''):mode==='metro'?p.name+'站 '+p.exit+' · '+n+'组':p.name+' · '+n+'组'
+   const rent=approx+'¥'+low+(n>1?'起':'')
+   const home=matchMedia('(max-width:800px)').matches?rent+' · '+p.name:p.name+' · '+rent+(n>1?' · '+n+'组':'')
+   p.label=mode==='home'?home:mode==='metro'?p.name+'站 '+p.exit+' · '+n+'组':p.name+' · '+n+'组'
  }
  return [...pins.values()]
 }
 export const mapTabs=[['home','home','房源'],['metro','subway','地铁站'],['kindergarten','school','公办园']]
 export const mapColor={home:'007C64',metro:'176BB2',kindergarten:'A56613'}
-let serial=0,previous='',timeout,delay
+let serial=0,previous=null,timeout,delay
 export function drawFrame(src,title,force=false){
  if(src===previous&&!force)return
  previous=src
@@ -47,7 +49,7 @@ export function drawFrame(src,title,force=false){
  if(!src){
    box.replaceChildren()
    hint.hidden=false
-   hint.innerHTML=I('map',35)+'<p>没有符合条件的地点</p><button data-do="reset" class="soft">恢复默认条件</button>'
+   hint.replaceChildren()
    box.setAttribute('aria-busy','false')
    return
  }
