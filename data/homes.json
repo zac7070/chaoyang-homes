@@ -1493,6 +1493,53 @@
         "m": 3600
       },
       "remark": "高德按 3 号楼取点，至 10 号线需步行 20 分钟以上。"
+    },
+    "sdz": {
+      "name": "水碓子东路小区",
+      "ref": "小区",
+      "pos": [
+        116.472515,
+        39.924513
+      ],
+      "stops": [
+        {
+          "min": 16,
+          "m": 1200,
+          "id": "m18"
+        },
+        {
+          "min": 17,
+          "m": 1200,
+          "id": "m14"
+        },
+        {
+          "min": 18,
+          "m": 1300,
+          "id": "m13"
+        },
+        {
+          "min": 24,
+          "m": 1800,
+          "id": "m19"
+        }
+      ],
+      "schools": [
+        {
+          "min": 5,
+          "m": 309,
+          "id": "kgW"
+        },
+        {
+          "min": 10,
+          "m": 705,
+          "id": "kgH"
+        }
+      ],
+      "ride": {
+        "min": 15,
+        "m": 3800
+      },
+      "remark": "按水碓子东路小区定位，原帖未给楼号。到呼家楼 C 口步行约 16 分钟，留意实际门口和过街路线。"
     }
   },
   "homes": [
@@ -1832,6 +1879,13 @@
           "date": "2026-12-14",
           "xhs": "6b1fb6e30000000006026698"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u913-39e870afd1.webp",
+          "xhs": "6b1fcf3a000000000e0023c2",
+          "cover": true
+        }
       ]
     },
     {
@@ -1876,6 +1930,24 @@
           "site": "小红书",
           "title": "三元桥 亮马桥 两居室 5️⃣3️⃣0️⃣0️⃣ 霞光里",
           "date": "2026-12-23",
+          "xhs": "6b2b3a4b0000000028022fdd"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1140-2e0b9af3a6.webp",
+          "xhs": "6b2b3a4b0000000028022fdd"
+        },
+        {
+          "src": "assets/rooms/u1140-1753d98377.webp",
+          "xhs": "6b2b3a4b0000000028022fdd"
+        },
+        {
+          "src": "assets/rooms/u1140-2f42c27cd8.webp",
+          "xhs": "6b2b3a4b0000000028022fdd"
+        },
+        {
+          "src": "assets/rooms/u1140-cf52510b83.webp",
           "xhs": "6b2b3a4b0000000028022fdd"
         }
       ]
@@ -2341,6 +2413,24 @@
           "date": "2026-12-12",
           "xhs": "6b1d46730000000013009759"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u1022-87db5b810e.webp",
+          "xhs": "6b1d46730000000013009759"
+        },
+        {
+          "src": "assets/rooms/u1022-a2b0b4eb97.webp",
+          "xhs": "6b1d46730000000013009759"
+        },
+        {
+          "src": "assets/rooms/u1022-c8c4e283a0.webp",
+          "xhs": "6b1d46730000000013009759"
+        },
+        {
+          "src": "assets/rooms/u1022-5b5a293e02.webp",
+          "xhs": "6b1d46730000000013009759"
+        }
       ]
     },
     {
@@ -2360,6 +2450,20 @@
           "site": "小红书",
           "title": "房东直租 双地铁东三环朝阳区两居",
           "date": "2026-12-15",
+          "xhs": "6b21109c0000000013004900"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u338-f3e88e01c5.webp",
+          "xhs": "6b21109c0000000013004900"
+        },
+        {
+          "src": "assets/rooms/u338-95282afbd9.webp",
+          "xhs": "6b21109c0000000013004900"
+        },
+        {
+          "src": "assets/rooms/u338-9c2b8e1094.webp",
           "xhs": "6b21109c0000000013004900"
         }
       ]
@@ -2483,6 +2587,20 @@
           "date": "2026-12-17",
           "xhs": "6b23d0230000000004027d4b"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/u499-1b7a79519e.webp",
+          "xhs": "6b23d0230000000004027d4b"
+        },
+        {
+          "src": "assets/rooms/u499-1451d3657f.webp",
+          "xhs": "6b23d0230000000004027d4b"
+        },
+        {
+          "src": "assets/rooms/u499-16d0f46126.webp",
+          "xhs": "6b23d0230000000004027d4b"
+        }
       ]
     },
     {
@@ -2604,6 +2722,14 @@
       ],
       "photos": [
         {
+          "src": "assets/rooms/u1224-1787029b52.webp",
+          "xhs": "6b25ee8d000000000c00c78c"
+        },
+        {
+          "src": "assets/rooms/u1224-c19a62ca3e.webp",
+          "xhs": "6b25ee8d000000000c00c78c"
+        },
+        {
           "src": "assets/rooms/u1224-4ebe5129c2.webp",
           "xhs": "6b2321c4000000000e0020ad"
         }
@@ -2651,6 +2777,20 @@
           "date": "2026-12-23",
           "xhs": "6b2b63740000000013008da0"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b63748da0-1f8da29ac6.webp",
+          "xhs": "6b2b63740000000013008da0"
+        },
+        {
+          "src": "assets/rooms/x6b2b63748da0-6df8deba74.webp",
+          "xhs": "6b2b63740000000013008da0"
+        },
+        {
+          "src": "assets/rooms/x6b2b63748da0-de83aec666.webp",
+          "xhs": "6b2b63740000000013008da0"
+        }
       ]
     },
     {
@@ -2660,12 +2800,18 @@
       "role": "身份待核",
       "owner": false,
       "spec": "步梯 5 层 · 双南两居 · 带客厅",
-      "note": "原帖写明 5 号楼、密码锁、可随时看房。去 10 号线需走到三元桥 D 口，确认楼梯宽度和电动车停车位置。",
+      "note": "两篇原帖均报 5000 元，白床侧板、阳台窗框、墙柱和床头柜对应，暂按一组保留。首帖明确 5 号楼、步梯 5 层，另一帖只写小区，先核实楼栋和楼层。",
       "check": false,
       "floor": 5,
       "elevator": false,
       "tag": "双南向",
       "sources": [
+        {
+          "site": "小红书",
+          "title": "三元桥香河园中里租房｜两居室双南向采光好",
+          "date": "2026-12-23",
+          "xhs": "6b2b3228000000000401b20a"
+        },
         {
           "site": "小红书",
           "title": "阳光洒满卧室，三元桥双南两居5000",
@@ -2677,6 +2823,18 @@
         {
           "src": "assets/rooms/x6b2b25ff74c9-31d2e362db.webp",
           "xhs": "6b2b25ff000000002a0074c9"
+        },
+        {
+          "src": "assets/rooms/x6b2b25ff74c9-f21c950db2.webp",
+          "xhs": "6b2b3228000000000401b20a"
+        },
+        {
+          "src": "assets/rooms/x6b2b25ff74c9-bfd87c50a7.webp",
+          "xhs": "6b2b3228000000000401b20a"
+        },
+        {
+          "src": "assets/rooms/x6b2b25ff74c9-be87db79be.webp",
+          "xhs": "6b2b3228000000000401b20a"
         }
       ]
     },
@@ -2775,6 +2933,20 @@
           "date": "2026-12-23",
           "xhs": "6b2b6d16000000002a004294"
         }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b6d164294-3d0ec298e5.webp",
+          "xhs": "6b2b6d16000000002a004294"
+        },
+        {
+          "src": "assets/rooms/x6b2b6d164294-8140ab055a.webp",
+          "xhs": "6b2b6d16000000002a004294"
+        },
+        {
+          "src": "assets/rooms/x6b2b6d164294-3c994dc830.webp",
+          "xhs": "6b2b6d16000000002a004294"
+        }
       ]
     },
     {
@@ -2795,6 +2967,16 @@
           "site": "小红书",
           "title": "三元桥 左家庄 两居室 静安里两居室出租",
           "date": "2026-12-23",
+          "xhs": "6b2b6611000000000202dade"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b6611dade-c9be04bc3d.webp",
+          "xhs": "6b2b6611000000000202dade"
+        },
+        {
+          "src": "assets/rooms/x6b2b6611dade-d9020ec2b8.webp",
           "xhs": "6b2b6611000000000202dade"
         }
       ]
@@ -2862,6 +3044,46 @@
         {
           "src": "assets/rooms/x6b289e4ada55-03b21bc12a.webp",
           "xhs": "6b289e4a000000002903da55"
+        }
+      ]
+    },
+    {
+      "id": "x6b2b62c9e020",
+      "area": "sdz",
+      "rent": 5200,
+      "role": "贝壳",
+      "owner": false,
+      "spec": "62㎡ · 步梯 5 层 · 南北两居",
+      "note": "原帖写明贝壳代理、可免押月付，需核实月付条件、服务费和全年总价。未写楼号，到 10 号线步行预计比默认条件多 1 分钟。",
+      "check": false,
+      "size": 62,
+      "floor": 5,
+      "elevator": false,
+      "tag": "月付待问",
+      "sources": [
+        {
+          "site": "小红书",
+          "title": "水碓子南北通透两居 采光好无遮挡",
+          "date": "2026-12-23",
+          "xhs": "6b2b62c9000000002a00e020"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b62c9e020-f59984d35c.webp",
+          "xhs": "6b2b62c9000000002a00e020"
+        },
+        {
+          "src": "assets/rooms/x6b2b62c9e020-767fc2e11a.webp",
+          "xhs": "6b2b62c9000000002a00e020"
+        },
+        {
+          "src": "assets/rooms/x6b2b62c9e020-8effa97f4d.webp",
+          "xhs": "6b2b62c9000000002a00e020"
+        },
+        {
+          "src": "assets/rooms/x6b2b62c9e020-c4a9daba3a.webp",
+          "xhs": "6b2b62c9000000002a00e020"
         }
       ]
     }
