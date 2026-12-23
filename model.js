@@ -20,6 +20,7 @@ function checkPaths(items,k,refs){
 }
 function checkSource(s,k) {
   assert(obj(s)&&str(s.site,40)&&str(s.title,260)&&validDate(s.date),k+' 来源需要 site、title 和 date（YYYY-MM-DD）')
+  if(s.dateFrom!=null)assert(validDate(s.dateFrom)&&s.dateFrom<=s.date,k+' 发布日期范围不正确')
   if(s.xhs!=null)assert(s.site==='小红书'&&/^[0-9a-f]{24}$/.test(s.xhs),k+' 笔记 ID 无效')
   if(s.url!=null){
     let u
@@ -72,7 +73,7 @@ export function validate(data){
     assert(num(v.rent,999999)&&Number.isInteger(v.rent),k+' 的 rent 必须为正整数')
     assert(str(v.role,40)&&str(v.spec,230),k+' 请填写 role 和 spec')
     for(const f of ['size','floor']) if(v[f]!=null) assert(num(v[f],2000),k+' 的 '+f+' 格式错误')
-    for(const f of ['owner','elevator','check','estimate','inactive']) if(v[f]!=null) assert(typeof v[f]==='boolean',k+' 的 '+f+' 应为 true 或 false')
+    for(const f of ['owner','elevator','check','estimate','fromPrice','inactive']) if(v[f]!=null) assert(typeof v[f]==='boolean',k+' 的 '+f+' 应为 true 或 false')
     for(const f of ['note','tag'])if(v[f]!=null) assert(str(v[f],720),k+' 的 '+f+' 格式错误')
     assert(Array.isArray(v.sources)&&v.sources.length>0&&v.sources.length<=30,k+' 请至少填写一个来源')
     v.sources.forEach(s=>checkSource(s,k))
@@ -115,8 +116,9 @@ export function prepare(data){
     const area=data.areas[h.area]
     const stops=join(area.stops,data.stops),gardens=join(area.schools,data.schools).map(g=>({...g,after:join(g.stops||[],data.stops)}))
     const latest=h.sources.map(v=>v.date).sort().at(-1)
+    const latestFrom=h.sources.map(v=>v.dateFrom||v.date).sort().at(-1)
     const keywords=[area.name,h.role,h.spec,h.tag,h.note,...stops.map(s=>s.name+s.exit),...gardens.map(g=>g.name),...h.sources.flatMap(s=>[s.site,s.title])].join(' ').toLowerCase().replace(/\s/g,'')
-    return {...h,place:area,rank,stops,gardens,latest,keywords}
+    return {...h,place:area,rank,stops,gardens,latest,latestFrom,keywords}
   })
 }
 export function locate(h,f){
@@ -134,11 +136,11 @@ export function query(all,f,asOf,saved,onlySaved=false){
   for(const h of all){
     if(onlySaved&&!saved.has(h.id))continue
     if(f.scope==='normal'&&h.check||f.scope==='check'&&!h.check)continue
-    if(f.min&&h.rent<f.min||f.max&&h.rent>f.max||f.size&&!(h.size>=f.size))continue
+    if(f.min&&h.rent<f.min||f.max&&(h.rent>f.max||h.fromPrice&&h.rent===f.max)||f.size&&!(h.size>=f.size))continue
     if(f.low&&!(h.floor&&h.floor<=3)||f.lift&&!h.elevator||f.owner&&!h.owner)continue
     if(f.pics&&!h.photos?.length)continue
     if(f.source&&!h.sources.some(s=>s.site===f.source))continue
-    if(f.age&&Date.parse(asOf)-Date.parse(h.latest)>=f.age*86400000)continue
+    if(f.age&&Date.parse(asOf)-Date.parse(h.latestFrom)>=f.age*86400000)continue
     if(!terms.every(x=>h.keywords.includes(x)))continue
     const r=locate(h,f)
     if(!r||f.walk&&r.stop.min>f.walk||f.ride&&h.place.ride.min>f.ride||f.kid&&r.g.min>f.kid||f.via&&(!r.via||r.via>f.via))continue

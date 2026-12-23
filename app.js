@@ -1,7 +1,7 @@
 import {photo,zoom,shift} from './photos.js?v=2'
 import {I} from './icons.js?v=2'
-import {defaults,wide,parsePayload,validate,merge,prepare,locate,query} from './model.js?v=2'
-import {direction,locations,mapTabs,mapColor,groupPins,drawFrame,retryMap} from './maps.js?v=2'
+import {defaults,wide,parsePayload,validate,merge,prepare,locate,query} from './model.js?v=3'
+import {direction,locations,mapTabs,mapColor,groupPins,drawFrame,retryMap,mapRent} from './maps.js?v=3'
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s))
 const E=s=>String(s??'').replace(/[&<>"']/g,a=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[a]))
 const price=n=>Number(n).toLocaleString('zh-CN')
@@ -40,7 +40,7 @@ async function copy(text,msg='已复制'){
 let shareState
 function shareDialog(){
  const url=viewLink()
- const title=selected?selected.place.name+' · '+price(selected.rent)+' 元/月':onlyFav||shared?'一起看看这 '+filtered.length+' 组房源':'朝阳两居整租 · '+filtered.length+' 组'
+ const title=selected?selected.place.name+' · '+quote(selected)+'/月':onlyFav||shared?'一起看看这 '+filtered.length+' 组房源':'朝阳两居整租 · '+filtered.length+' 组'
  const caption=selected?'扫码查看这组房源与路线':onlyFav||shared?'只分享所选房源，不会同步其他收藏':'扫码在手机上查看当前筛选结果'
  shareState={url,title:'近居 · '+title}
  modal('分享'+(selected?'房源':onlyFav||shared?'选中的房源':'找房地图'),`<section class="sharing">
@@ -150,7 +150,9 @@ function controls(){
  <label class="sort">${I('sort',17)}<span>${order[f.sort]}</span>${I('down',14)}
  <select aria-label="房源排序" id="sort">${Object.entries(order).map(([v,label])=>`<option value="${v}" ${v===filters.sort?'selected':''}>${label}</option>`).join('')}</select></label>`
 }
-function money(r){return `<span class="money"><span>${r.estimate?'约 ':''}¥</span>${price(r.rent)}<small>/月</small></span>`}
+const quote=r=>(r.estimate&&!r.fromPrice?'约':'')+price(r.rent)+'元'+(r.fromPrice?'以上':'')
+const daySpan=(from,to,short=false)=>!from||from===to?(short?date(to):to):short?date(from)+'–'+(from.slice(0,7)===to.slice(0,7)?to.slice(8):date(to)):from+' 至 '+to
+function money(r){return `<span class="money"><span>${r.estimate&&!r.fromPrice?'约 ':''}¥</span>${price(r.rent)}${r.fromPrice?'+':''}<small>/月</small></span>`}
 function badge(r){return `<span class="tag ${r.owner?'landlord':''}">${E(r.role)}</span>`}
 function fmtSpec(r){
  return E(r.spec.replace(' · 2027 年 1 月 16 日起','').replace(' · 12 月 27 日可住','').replace(/(\d) 层/g,'$1层').replace(/(\d) \/ /g,'$1/'))
@@ -159,7 +161,7 @@ function pinFor(r){return pins.find(p=>p.items.includes(r))}
 function card(r){
  const additional=r.check?r.tag||'待核实':r.tag
  return `<article class="row ${r.id===lastHome?'recent':''}" data-id="${r.id}">
-  <button class="row-active" data-do="show" data-id="${r.id}" aria-label="查看${E(r.place.name)}，月租${r.rent}元"></button>
+  <button class="row-active" data-do="show" data-id="${r.id}" aria-label="查看${E(r.place.name)}，月租${quote(r)}"></button>
   <div class="cover">${photo(r,'card')}${favoriteButton(r)}</div>
   <div class="card-copy">
    <div class="line1"><h2 title="${E(r.place.name)}">${E(r.place.name)}</h2>${money(r)}</div>
@@ -170,13 +172,13 @@ function card(r){
     <span class="kg" title="步行至${E(r.g.name)}">${I('school',16)}公办园 <b>${r.g.min}</b>分</span>
    </div>
    <div class="row-end">${badge(r)}${additional?`<span class="tag ${r.check?'caution':''}">${E(additional)}</span>`:''}
-    <span class="issued">${E(r.sources[0].site)}${r.sources.length>1?' · '+r.sources.length+'篇':''} · ${date(r.latest)}</span></div>
+    <span class="issued">${E(r.sources[0].site)}${r.sources.length>1?' · '+r.sources.length+'篇':''} · ${daySpan(r.latestFrom,r.latest,true)}</span></div>
   </div>
  </article>`
 }
 function smallCard(r){
  return `<article class="shortcut ${r.id===lastHome?'recent':''}" data-id="${r.id}">
-   <button class="row-active" data-do="show" data-id="${r.id}" aria-label="查看${E(r.place.name)}，月租${r.rent}元"></button>
+   <button class="row-active" data-do="show" data-id="${r.id}" aria-label="查看${E(r.place.name)}，月租${quote(r)}"></button>
    <div class="mini-image">${photo(r,'small')}</div>
    <div class="mini-copy"><b><span class="pinno ${layer}">${pinFor(r).number}</span>${E(r.place.name)}</b>
     <div>${money(r)}${r.check?'<small>待核实</small>':''}</div>
@@ -217,7 +219,7 @@ function drawMap(){
  if(r){
   const legs=tripDefs(r),l=legs.find(q=>q[0]===trip)||legs[0]
   trip=l[0]
-  link=trip==='around'?locations([{...r.place,label:(compact.matches?'¥'+r.rent+' · '+r.place.name:r.place.name+' · ¥'+r.rent)},{...r.stop,label:r.stop.name+'站 '+r.stop.exit},{...r.g,label:r.g.name}]):direction(l[3],l[4],['ride','onward'].includes(trip))
+  link=trip==='around'?locations([{...r.place,label:(compact.matches?mapRent(r)+' · '+r.place.name:r.place.name+' · '+mapRent(r))},{...r.stop,label:r.stop.name+'站 '+r.stop.exit},{...r.g,label:r.g.name}]):direction(l[3],l[4],['ride','onward'].includes(trip))
   label=r.place.name+' · '+l[2]
   $('#mapbar').innerHTML=`<div class="maptabs route-tabs">${legs.map(([k,i,t])=>$click('leg',E(t),trip===k?'current':'',`data-key="${k}" aria-pressed="${trip===k}"`)).join('')}</div>`
  }else{
@@ -259,7 +261,7 @@ function sources(r){
   const text=E(s.title),site=E(s.site)
   const search='https://www.xiaohongshu.com/search_result?keyword='+encodeURIComponent((s.title.length<12?r.place.name+' ':'')+s.title)+'&type=51'
   const app=s.xhs?'xhsdiscover://item/'+s.xhs:null
-  return `<div class="source"><div class="source-title"><span>${site}</span>${E(s.date)} 发布</div>
+  return `<div class="source"><div class="source-title"><span>${site}</span>${E(daySpan(s.dateFrom,s.date))} 发布</div>
     <p>${text}</p>
     <div class="actions">${s.url?ext(s.url,'查看来源','textact'):app?`<a class="textact" href="${E(app)}">在 App 中打开</a>${ext(search,'按标题搜索','textact')}`:''}
      ${$click('copy-title',I('copy',14)+'复制标题','textact',`data-index="${j}"`)}</div></div>`
@@ -274,7 +276,7 @@ function details(keep=false){
   <div class="detailbody" tabindex="-1">
    <div class="dheadline"><div class="titleprice"><h1>${E(r.place.name)}</h1>${money(r)}</div>
      <div class="spec">${fmtSpec(r)}</div>
-     <div class="dif">${badge(r)}${r.tag?`<span class="tag">${E(r.tag)}</span>`:''}${r.check?'<span class="tag caution">待核实</span>':''}<span class="date">${date(r.latest)} 发布</span></div>
+     <div class="dif">${badge(r)}${r.tag?`<span class="tag">${E(r.tag)}</span>`:''}${r.check?'<span class="tag caution">待核实</span>':''}<span class="date">${daySpan(r.latestFrom,r.latest,true)} 发布</span></div>
    </div>
    ${photo(r,'detail')}
    <div class="dblock"><div class="dtop"><h3>通勤与接送</h3>${$click('leg',I('map',16)+'周边地图','textact','data-key="around"')}</div>
@@ -477,7 +479,7 @@ function about(){
 }
 function compare(){
  const group=filtered
- const lines=[['月租',x=>money(x)],['房源',x=>E(x.spec)],['地铁口',x=>E(x.stop.name+' '+x.stop.exit)+' · '+x.stop.min+' 分'],['电动车',x=>x.place.ride.min+' 分'],['公办园',x=>E(x.g.name)+' · '+x.g.min+' 分'],['送园到站',x=>x.via?x.via+' 分':'待核'],['渠道',x=>E(x.role)],['最近发布',x=>E(x.latest)]]
+ const lines=[['月租',x=>money(x)],['房源',x=>E(x.spec)],['地铁口',x=>E(x.stop.name+' '+x.stop.exit)+' · '+x.stop.min+' 分'],['电动车',x=>x.place.ride.min+' 分'],['公办园',x=>E(x.g.name)+' · '+x.g.min+' 分'],['送园到站',x=>x.via?x.via+' 分':'待核'],['渠道',x=>E(x.role)],['最近发布',x=>E(daySpan(x.latestFrom,x.latest))]]
  modal('房源对比',`<div class="tablewrap"><table><thead><tr><th>位置</th>${group.map(x=>`<th>${$click('show',E(x.place.name),'textact',`data-id="${x.id}"`)}</th>`).join('')}</tr></thead>
  <tbody>${lines.map(([name,fn])=>`<tr><th>${name}</th>${group.map(x=>`<td>${fn(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="hint">步行与骑行时间均为高德参考值。点小区名查看详情。</p>`,true)
 }
@@ -590,7 +592,7 @@ async function command(b){
  case 'native-share':
    try{await navigator.share(shareState);dlg.close()}catch(e){if(e.name!=='AbortError'){$('#shared-url').select()}}
    return
- case 'message':return copy(`您好，看到${selected.place.name}的两居整租信息，每月${selected.rent}元。请问房子还在吗？我们一家人想长租，能发下楼号、两间卧室和厨卫的连续视频吗？想确认一下楼层、电梯、最早入住日期，以及签一年含中介费和服务费的全部费用，谢谢！`,'已复制询房话术')
+ case 'message':return copy(`您好，看到${selected.place.name}的两居整租信息，每月${quote(selected)}。请问房子还在吗？我们一家人想长租，能发下楼号、两间卧室和厨卫的连续视频吗？想确认一下楼层、电梯、最早入住日期，以及签一年含中介费和服务费的全部费用，谢谢！`,'已复制询房话术')
  case 'copy-title':return copy(selected.sources[+index].title,'标题已复制')
  case 'data':return dataPanel()
  case 'about':return about()

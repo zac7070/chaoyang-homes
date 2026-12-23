@@ -3792,7 +3792,8 @@
           "src": "assets/rooms/x6b2baa01e11c-3291777ecc.webp",
           "xhs": "6b2baa01000000000401e11c"
         }
-      ]
+      ],
+      "fromPrice": true
     },
     {
       "id": "x6b2b7f73438e",
@@ -3826,7 +3827,8 @@
           "src": "assets/rooms/x6b2b7f73438e-6bc6ba320d.webp",
           "xhs": "6b2b7f73000000000901438e"
         }
-      ]
+      ],
+      "fromPrice": true
     },
     {
       "id": "x6b2bb5f4d61f",
@@ -3942,6 +3944,33 @@
         {
           "src": "assets/rooms/x6b1f81113775-27433488d8.webp",
           "xhs": "6b1f81110000000014023775"
+        }
+      ]
+    },
+    {
+      "id": "x6b2ba269c368",
+      "area": "xystr",
+      "rent": 5500,
+      "spec": "新源街 · 双南两居 · 标题报价",
+      "note": "12 月 23 日在小红书「一天内」的搜索结果中看到。标题写双南两居、5500 元，未读到正文。楼号、楼层、整租总价和在租状态需问发布者。",
+      "role": "身份待核",
+      "owner": false,
+      "check": true,
+      "tag": "仅检索卡片",
+      "sources": [
+        {
+          "site": "小红书",
+          "title": "5.5k 新源街 双南两居亮马桥三元桥 清华附",
+          "date": "2026-12-23",
+          "dateFrom": "2026-12-22",
+          "xhs": "6b2ba269000000001201c368"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2ba269c368-3394fef5ca.webp",
+          "xhs": "6b2ba269000000001201c368",
+          "cover": true
         }
       ]
     }

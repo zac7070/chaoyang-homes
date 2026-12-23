@@ -16,6 +16,7 @@ export function locations(points,color='007c64',zoom){
  const size=dpr>2.3?'large':dpr>1.5?(tight?'medium':'large'):dpr>1.1?(tight?'small':'medium'):tight?'mini':'small'
  return page('marker',{markers:points.map(v=>place(v,v.label||v.name)).join('|'),simple:'1',order:'1',card:'floating',pin:'default-' + size + '-#'+color,...(zoom?{zoom}:{})})
 }
+export function mapRent(r){return (r.estimate&&!r.fromPrice?'约':'')+'¥'+r.rent+(r.fromPrice?'+':'')}
 export function groupPins(rows,mode){
  const pins=new Map()
  for(const x of rows){
@@ -27,8 +28,8 @@ export function groupPins(rows,mode){
  for(const p of pins.values()){
    const n=p.items.length
    const low=Math.min(...p.items.map(x=>x.rent))
-   const approx=p.items.find(x=>x.rent===low)?.estimate?'约':''
-   const rent=approx+'¥'+low+(n>1?'起':'')
+   const item=p.items.find(x=>x.rent===low)
+   const rent=mapRent(item)+(n>1&&!item.fromPrice?'起':'')
    const home=matchMedia('(max-width:800px)').matches?rent+' · '+p.name:p.name+' · '+rent+(n>1?' · '+n+'组':'')
    p.label=mode==='home'?home:mode==='metro'?p.name+'站 '+p.exit+' · '+n+'组':p.name+' · '+n+'组'
  }
