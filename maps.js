@@ -11,7 +11,10 @@ export const direction=(from,to,ride=false)=>page('dir',{from:place(from),to:pla
 export function locations(points,color='007c64',zoom){
  if(!points.length)return page('view',{center:'116.459,39.940',zoom:'13'})
  if(points.length>10)throw Error('单页最多 10 个地图点')
- return page('marker',{markers:points.map(v=>place(v,v.label||v.name)).join('|'),simple:'1',order:'1',card:'floating',pin:'default-'+(matchMedia('(max-width:800px)').matches||points.length>=9?'mini':'small')+'-#'+color,...(zoom?{zoom}:{})})
+ const tight=matchMedia('(max-width:800px)').matches||points.length>=9
+ const dpr=window.devicePixelRatio||1
+ const size=dpr>2.3?'large':dpr>1.5?(tight?'medium':'large'):dpr>1.1?(tight?'small':'medium'):tight?'mini':'small'
+ return page('marker',{markers:points.map(v=>place(v,v.label||v.name)).join('|'),simple:'1',order:'1',card:'floating',pin:'default-' + size + '-#'+color,...(zoom?{zoom}:{})})
 }
 export function groupPins(rows,mode){
  const pins=new Map()
