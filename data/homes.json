@@ -1948,6 +1948,53 @@
         "m": 3300
       },
       "remark": "按小区参考点测算。步行到公办园方便，直走到 10 号线较远。"
+    },
+    "zjbus": {
+      "name": "左家庄公交站周边",
+      "ref": "片区",
+      "pos": [
+        116.446155,
+        39.952407
+      ],
+      "stops": [
+        {
+          "min": 19,
+          "m": 1400,
+          "id": "m26"
+        },
+        {
+          "min": 24,
+          "m": 1800,
+          "id": "m16"
+        },
+        {
+          "min": 25,
+          "m": 1800,
+          "id": "m15"
+        }
+      ],
+      "schools": [
+        {
+          "min": 9,
+          "m": 611,
+          "id": "kgX"
+        },
+        {
+          "min": 10,
+          "m": 723,
+          "id": "kgXX"
+        },
+        {
+          "min": 12,
+          "m": 852,
+          "id": "kgL"
+        }
+      ],
+      "ride": {
+        "min": 11,
+        "m": 2700
+      },
+      "remark": "位置按原帖提到的左家庄公交站取点，不代表具体小区。京密路较长，需确认门牌后再查地铁和幼儿园。"
     }
   },
   "homes": [
@@ -3744,6 +3791,157 @@
         {
           "src": "assets/rooms/x6b2baa01e11c-3291777ecc.webp",
           "xhs": "6b2baa01000000000401e11c"
+        }
+      ]
+    },
+    {
+      "id": "x6b2b7f73438e",
+      "area": "zyb",
+      "rent": 4000,
+      "role": "身份待核",
+      "owner": false,
+      "spec": "南北通透两居 · 空房为主 · 标题写 4000+",
+      "note": "标题以问句提到「4000+」，没有公布整套的确切月租。封面写枣营北里两居，图片可见两个房间，先问真实租金、家具、楼层和楼号。",
+      "check": true,
+      "estimate": true,
+      "tag": "4000+ 待核",
+      "sources": [
+        {
+          "site": "小红书",
+          "title": "什么！枣营北里南北通透两居4000+？真的假的！",
+          "date": "2026-12-23",
+          "xhs": "6b2b7f73000000000901438e"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2b7f73438e-2863fcf6a5.webp",
+          "xhs": "6b2b7f73000000000901438e"
+        },
+        {
+          "src": "assets/rooms/x6b2b7f73438e-c84bd55736.webp",
+          "xhs": "6b2b7f73000000000901438e"
+        },
+        {
+          "src": "assets/rooms/x6b2b7f73438e-6bc6ba320d.webp",
+          "xhs": "6b2b7f73000000000901438e"
+        }
+      ]
+    },
+    {
+      "id": "x6b2bb5f4d61f",
+      "area": "tjh",
+      "rent": 5000,
+      "role": "身份待核",
+      "owner": false,
+      "spec": "电梯两居 · 朝阳公园与团结湖一带",
+      "note": "标题报 5000 元，未给小区名和楼号。按团结湖片区估算，先确认是否整套、两间卧室是否独立、门牌和服务费。",
+      "check": true,
+      "elevator": true,
+      "tag": "仅片区",
+      "sources": [
+        {
+          "site": "小红书",
+          "title": "朝阳公园 团结湖电梯两居5k",
+          "date": "2026-12-23",
+          "xhs": "6b2bb5f4000000002903d61f"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b2bb5f4d61f-f8b479cbb8.webp",
+          "xhs": "6b2bb5f4000000002903d61f"
+        },
+        {
+          "src": "assets/rooms/x6b2bb5f4d61f-45fc491cbd.webp",
+          "xhs": "6b2bb5f4000000002903d61f"
+        },
+        {
+          "src": "assets/rooms/x6b2bb5f4d61f-eeee9728f5.webp",
+          "xhs": "6b2bb5f4000000002903d61f"
+        },
+        {
+          "src": "assets/rooms/x6b2bb5f4d61f-aaf2178ca7.webp",
+          "xhs": "6b2bb5f4000000002903d61f"
+        },
+        {
+          "src": "assets/rooms/x6b2bb5f4d61f-9339ebaf34.webp",
+          "xhs": "6b2bb5f4000000002903d61f"
+        }
+      ]
+    },
+    {
+      "id": "x6b28e60fea10",
+      "area": "xgl",
+      "rent": 6300,
+      "role": "身份待核",
+      "owner": false,
+      "spec": "两处摆床空间 · 免押月付条件待问",
+      "note": "标题和封面报 6300 元，图片可见两处摆床空间，其中一处兼作客厅。标签同时提到一居和两居，要核实两卧能否各自关门、整租费用和楼层。",
+      "check": true,
+      "tag": "户型待核",
+      "sources": [
+        {
+          "site": "小红书",
+          "title": "三元桥｜霞光里30号院6300/月拎包入住",
+          "date": "2026-12-21",
+          "xhs": "6b28e60f000000001201ea10"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b28e60fea10-7c1b211b4d.webp",
+          "xhs": "6b28e60f000000001201ea10"
+        },
+        {
+          "src": "assets/rooms/x6b28e60fea10-49326b47fe.webp",
+          "xhs": "6b28e60f000000001201ea10"
+        },
+        {
+          "src": "assets/rooms/x6b28e60fea10-b47d26b949.webp",
+          "xhs": "6b28e60f000000001201ea10"
+        },
+        {
+          "src": "assets/rooms/x6b28e60fea10-1cbb806eb1.webp",
+          "xhs": "6b28e60f000000001201ea10"
+        }
+      ]
+    },
+    {
+      "id": "x6b1f81113775",
+      "area": "zjbus",
+      "rent": 5500,
+      "role": "房东自述",
+      "owner": true,
+      "spec": "3 层 · 精装两居带厅 · 限长租",
+      "note": "作者自述房东整租，报价 5500 元，适合家庭或情侣。只提到京密路、左家庄公交总站一带，未给小区名，先确认楼号、地铁口和是否仍在出租。",
+      "check": true,
+      "floor": 3,
+      "tag": "仅片区",
+      "sources": [
+        {
+          "site": "小红书",
+          "title": "双向奔赴，房东直租（两居室）",
+          "date": "2026-12-14",
+          "xhs": "6b1f81110000000014023775"
+        }
+      ],
+      "photos": [
+        {
+          "src": "assets/rooms/x6b1f81113775-bdb7997921.webp",
+          "xhs": "6b1f81110000000014023775"
+        },
+        {
+          "src": "assets/rooms/x6b1f81113775-f1847f56f9.webp",
+          "xhs": "6b1f81110000000014023775"
+        },
+        {
+          "src": "assets/rooms/x6b1f81113775-bc52aa41a8.webp",
+          "xhs": "6b1f81110000000014023775"
+        },
+        {
+          "src": "assets/rooms/x6b1f81113775-27433488d8.webp",
+          "xhs": "6b1f81110000000014023775"
         }
       ]
     }
